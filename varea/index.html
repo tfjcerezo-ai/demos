@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Libro de registro de transporte de animales · Transportes Varea</title>
+<meta name="theme-color" content="#1F4E3D">
+<style>
+:root{--verde:#1F4E3D;--verde2:#2E6B55;--crema:#F6F3EC;--texto:#1E2A25;--gris:#6B7570;--linea:#DCD7CB;--C:#2E6DA4;--D:#B7791F;--L:#2F855A}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--crema);color:var(--texto);font-size:16px}
+header{background:var(--verde);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:18px;letter-spacing:.02em}
+header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+.aviso{background:#FFF4D6;color:#6B5200;font-size:12.5px;padding:8px 16px;border-bottom:1px solid #EEDDA8}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--linea)}
+nav button{flex:1;border:0;background:none;padding:12px 4px;font-size:14.5px;font-weight:600;color:var(--gris);border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-current=true]{color:var(--verde);border-bottom-color:var(--verde)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tipo{border:2px solid var(--linea);background:#fff;border-radius:12px;padding:14px 6px;text-align:center;cursor:pointer;font-weight:700;color:var(--texto)}
+.tipo b{display:block;font-size:26px;margin-bottom:2px}
+.tipo small{font-weight:500;font-size:12.5px;color:var(--gris)}
+.tipo[data-t=C][aria-pressed=true]{border-color:var(--C);background:#EAF2FA}.tipo[data-t=C] b{color:var(--C)}
+.tipo[data-t=D][aria-pressed=true]{border-color:var(--D);background:#FBF2E2}.tipo[data-t=D] b{color:var(--D)}
+.tipo[data-t=L][aria-pressed=true]{border-color:var(--L);background:#E8F5EE}.tipo[data-t=L] b{color:var(--L)}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px;margin-bottom:14px}
+.tarjeta h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--verde);margin:0 0 10px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campo{display:flex;flex-direction:column;gap:4px}
+.campo.ancho{grid-column:1/-1}
+label{font-size:13px;color:var(--gris);font-weight:600}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid var(--linea);border-radius:9px;background:#fff;color:var(--texto);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--verde2);border-color:transparent}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px 16px;cursor:pointer;background:var(--verde);color:#fff;width:100%}
+.btn.sec{background:#fff;color:var(--verde);border:1px solid var(--verde);width:auto;padding:10px 14px;font-size:14px}
+.fila-btn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filtros{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.registro{background:#fff;border:1px solid var(--linea);border-left:5px solid var(--gris);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.registro[data-t=C]{border-left-color:var(--C)}.registro[data-t=D]{border-left-color:var(--D)}.registro[data-t=L]{border-left-color:var(--L)}
+.registro .cab{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.registro .cab span{font-weight:500;color:var(--gris);font-size:13px;white-space:nowrap}
+.registro p{margin:4px 0 0;font-size:14px;color:#3A4540}
+.registro .cab .etq{color:#fff;font-weight:800;font-size:12px}
+.etq{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+.vacio{text-align:center;color:var(--gris);padding:30px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--texto);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;display:none}
+footer{text-align:center;font-size:12.5px;color:var(--gris);padding:20px 16px 30px}
+.oculto{display:none!important}
+#impresion{display:none}
+@media (max-width:480px){.campos{grid-template-columns:1fr}}
+@media print{
+  header,nav,.aviso,main,footer,.toast{display:none!important}
+  body{background:#fff}
+  #impresion{display:block;font-size:10.5px;color:#000}
+  #impresion h1{font-size:15px;margin:0 0 2px}
+  #impresion table{width:100%;border-collapse:collapse;margin-top:8px}
+  #impresion th,#impresion td{border:1px solid #888;padding:3px 4px;text-align:left;vertical-align:top}
+  #impresion th{background:#eee}
+  @page{size:A4 landscape;margin:10mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Transportes Varea</h1>
+  <p>Libro de registro de transporte de animales</p>
+</header>
+<div class="aviso">Demostración con datos inventados. Lo que apuntes se guarda solo en este móvil.</div>
+<nav>
+  <button data-vista="nuevo" aria-current="true">＋ Nueva actuación</button>
+  <button data-vista="libro" aria-current="false">📖 Libro</button>
+</nav>
+
+<main>
+  <section id="v-nuevo">
+    <div class="tipos" role="group" aria-label="Tipo de actuación">
+      <button class="tipo" data-t="C" aria-pressed="true"><b>C</b>Carga<br><small>suben animales</small></button>
+      <button class="tipo" data-t="D" aria-pressed="false"><b>D</b>Descarga<br><small>bajan animales</small></button>
+      <button class="tipo" data-t="L" aria-pressed="false"><b>L</b>Limpieza<br><small>y desinfección</small></button>
+    </div>
+
+    <form id="f" autocomplete="off">
+      <div class="tarjeta">
+        <h2>Vehículo y conductor</h2>
+        <div class="campos">
+          <div class="campo"><label for="f-fecha">Fecha y hora</label><input id="f-fecha" type="datetime-local" required></div>
+          <div class="campo"><label for="f-veh">Vehículo (matrícula)</label><select id="f-veh"></select></div>
+          <div class="campo ancho"><label for="f-con">Conductor</label><select id="f-con"></select></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" id="b-inst">
+        <h2 id="t-inst">Explotación de carga</h2>
+        <div class="campos">
+          <div class="campo"><label for="f-rega">Nº REGA</label><input id="f-rega" placeholder="ES000000000000" required></div>
+          <div class="campo"><label for="f-tit">Titular</label><input id="f-tit" required></div>
+          <div class="campo ancho"><label for="f-dir">Dirección / municipio</label><input id="f-dir" required></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" id="b-anim">
+        <h2>Animales</h2>
+        <div class="campos">
+          <div class="campo"><label for="f-esp">Especie</label><select id="f-esp"><option>Porcino</option><option>Bovino</option><option>Ovino</option><option>Caprino</option><option>Equino</option><option>Aves</option><option>Otra</option></select></div>
+          <div class="campo"><label for="f-num">Nº de animales</label><input id="f-num" type="number" min="1" inputmode="numeric" required></div>
+          <div class="campo"><label for="f-doc">Nº documento sanitario de traslado</label><input id="f-doc" required></div>
+          <div class="campo" id="c-dur"><label for="f-dur">Duración prevista del viaje</label><select id="f-dur"><option>Menos de 8 h</option><option>Más de 8 h (viaje largo)</option></select></div>
+          <div class="campo ancho" id="c-dest"><label for="f-dest">Destino previsto (REGA o nombre)</label><input id="f-dest"></div>
+        </div>
+      </div>
+
+      <div class="tarjeta oculto" id="b-lim">
+        <h2>Limpieza y desinfección</h2>
+        <div class="campos">
+          <div class="campo ancho"><label for="f-cen">Centro de limpieza y desinfección</label><input id="f-cen"></div>
+          <div class="campo"><label for="f-cenr">Nº de registro del centro</label><input id="f-cenr"></div>
+          <div class="campo"><label for="f-tal">Nº de talón / certificado</label><input id="f-tal"></div>
+          <div class="campo ancho"><label for="f-prod">Producto desinfectante</label><input id="f-prod"></div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="campo"><label for="f-obs">Observaciones</label><textarea id="f-obs" rows="2"></textarea></div>
+      </div>
+
+      <button class="btn" type="submit">Guardar en el libro</button>
+    </form>
+  </section>
+
+  <section id="v-libro" class="oculto">
+    <div class="filtros">
+      <select id="fl-t" aria-label="Tipo"><option value="">Todo</option><option value="C">C · Cargas</option><option value="D">D · Descargas</option><option value="L">L · Limpiezas</option></select>
+      <select id="fl-v" aria-label="Vehículo"></select>
+      <select id="fl-c" aria-label="Conductor"></select>
+      <input id="fl-f" type="month" aria-label="Mes">
+    </div>
+    <div class="fila-btn">
+      <button class="btn sec" id="b-pdf" type="button">🖨 PDF para inspección</button>
+      <button class="btn sec" id="b-xls" type="button">⬇ Excel</button>
+      <button class="btn sec" id="b-reset" type="button">↺ Datos de ejemplo</button>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<div id="impresion"></div>
+<div class="toast" id="toast"></div>
+<footer>Realizado por CDV by JCerezo</footer>
+
+<script>
+(function(){
+  "use strict";
+  var VEH=["1234 KLM","5678 PQR","9012 STV"];
+  var CON=[{n:"Antonio García (ejemplo)",nif:"00000000T"},{n:"Laura Martínez (ejemplo)",nif:"11111111H"},{n:"Pedro Sánchez (ejemplo)",nif:"22222222J"}];
+  var KEY="varea-demo-libro", tipo="C", datos=[];
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
+  var NOM={C:"Carga",D:"Descarga",L:"Limpieza y desinfección"}, COL={C:"#2E6DA4",D:"#B7791F",L:"#2F855A"};
+  function local(d){var z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,16)}
+  function hace(dias,h,m){var d=new Date();d.setDate(d.getDate()-dias);d.setHours(h,m,0,0);return local(d)}
+  function ejemplo(){return[
+    {t:"C",f:hace(2,6,30),v:VEH[0],c:0,rega:"ES460000000001",tit:"Granja Los Almendros (ejemplo)",dir:"Requena (Valencia)",esp:"Porcino",num:180,doc:"GD-2026-004512",dur:"Menos de 8 h",dest:"Matadero Sierra (ejemplo)"},
+    {t:"D",f:hace(2,9,45),v:VEH[0],c:0,rega:"ES460000000099",tit:"Matadero Sierra (ejemplo)",dir:"Utiel (Valencia)",esp:"Porcino",num:180,doc:"GD-2026-004512"},
+    {t:"L",f:hace(2,10,30),v:VEH[0],c:0,cen:"Centro de lavado Utiel (ejemplo)",cenr:"CLD-46-000",tal:"T-88213",prod:"Desinfectante autorizado (ejemplo)"},
+    {t:"C",f:hace(1,7,0),v:VEH[1],c:1,rega:"ES030000000002",tit:"Explotación El Pinar (ejemplo)",dir:"Villena (Alicante)",esp:"Ovino",num:95,doc:"GD-2026-004530",dur:"Más de 8 h (viaje largo)",dest:"ES150000000010"},
+    {t:"L",f:hace(0,8,15),v:VEH[2],c:2,cen:"Centro de lavado Requena (ejemplo)",cenr:"CLD-46-001",tal:"T-88240",prod:"Desinfectante autorizado (ejemplo)"}
+  ].map(function(r,i){r.id=i+1;return r})}
+  function carga(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");datos=Array.isArray(s)?s:ejemplo()}catch(e){datos=ejemplo()}}
+  function guarda(){try{localStorage.setItem(KEY,JSON.stringify(datos))}catch(e){}}
+  function toast(t){var x=$("#toast");x.textContent=t;x.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(function(){x.style.display="none"},2600)}
+  function opciones(){
+    $("#f-veh").innerHTML=VEH.map(function(v){return"<option>"+v+"</option>"}).join("");
+    $("#f-con").innerHTML=CON.map(function(c,i){return'<option value="'+i+'">'+esc(c.n)+" · NIF "+c.nif+"</option>"}).join("");
+    $("#fl-v").innerHTML='<option value="">Vehículos</option>'+VEH.map(function(v){return"<option>"+v+"</option>"}).join("");
+    $("#fl-c").innerHTML='<option value="">Conductores</option>'+CON.map(function(c,i){return'<option value="'+i+'">'+esc(c.n)+"</option>"}).join("");
+  }
+  function ponTipo(t){
+    tipo=t;
+    document.querySelectorAll(".tipo").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===t)});
+    var lim=t==="L";
+    $("#b-inst").classList.toggle("oculto",lim);$("#b-anim").classList.toggle("oculto",lim);$("#b-lim").classList.toggle("oculto",!lim);
+    $("#c-dur").classList.toggle("oculto",t!=="C");$("#c-dest").classList.toggle("oculto",t!=="C");
+    $("#t-inst").textContent=t==="C"?"Explotación de carga":"Instalación de descarga";
+    ["#f-rega","#f-tit","#f-dir","#f-num","#f-doc"].forEach(function(s){$(s).required=!lim});
+    ["#f-cen","#f-tal"].forEach(function(s){$(s).required=lim});
+  }
+  function vista(v){
+    document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.vista===v)});
+    $("#v-nuevo").classList.toggle("oculto",v!=="nuevo");$("#v-libro").classList.toggle("oculto",v!=="libro");
+    if(v==="libro")pinta();window.scrollTo(0,0);
+  }
+  function filtrados(){
+    var t=$("#fl-t").value,v=$("#fl-v").value,c=$("#fl-c").value,m=$("#fl-f").value;
+    return datos.filter(function(r){return(!t||r.t===t)&&(!v||r.v===v)&&(c===""||String(r.c)===c)&&(!m||r.f.slice(0,7)===m)})
+      .sort(function(a,b){return b.f.localeCompare(a.f)});
+  }
+  var fFecha=function(f){var p=f.split("T");return p[0].split("-").reverse().join("/")+" "+p[1]};
+  function detalle(r){
+    if(r.t==="L")return esc(r.cen)+" · Nº "+esc(r.cenr)+" · talón "+esc(r.tal)+(r.prod?" · "+esc(r.prod):"");
+    return esc(r.tit)+" · REGA "+esc(r.rega)+" · "+esc(r.dir)+"<br>"+esc(r.num)+" "+esc(r.esp).toLowerCase()+" · doc. "+esc(r.doc)+(r.t==="C"?" · "+esc(r.dur)+(r.dest?" · destino "+esc(r.dest):""):"");
+  }
+  function pinta(){
+    var l=filtrados();
+    $("#lista").innerHTML=l.length?l.map(function(r){
+      return'<div class="registro" data-t="'+r.t+'"><div class="cab"><div><span class="etq" style="background:'+COL[r.t]+'">'+r.t+"</span>"+NOM[r.t]+"</div><span>"+fFecha(r.f)+"</span></div><p>"+detalle(r)+'</p><p style="color:#6B7570;font-size:13px">'+esc(r.v)+" · "+esc(CON[r.c].n)+(r.obs?" · "+esc(r.obs):"")+"</p></div>"}).join("")
+      :'<div class="vacio">No hay actuaciones con estos filtros.</div>';
+  }
+  function filas(){return filtrados().slice().reverse().map(function(r){var c=CON[r.c];return[fFecha(r.f),r.t,NOM[r.t],r.v,c.n,c.nif,r.rega||"",r.tit||r.cen||"",r.dir||"",r.esp||"",r.num||"",r.doc||"",r.dur||"",r.dest||"",r.cenr||"",r.tal||"",r.prod||"",r.obs||""]})}
+  var CAB=["Fecha y hora","Tipo","Actuación","Vehículo","Conductor","NIF","Nº REGA","Titular / centro","Dirección","Especie","Nº animales","Documento sanitario","Duración prevista","Destino","Nº registro centro","Talón / certificado","Desinfectante","Observaciones"];
+  function excel(){
+    var csv="\ufeff"+[CAB].concat(filas()).map(function(f){return f.map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="libro-registro-varea.csv";document.body.appendChild(a);a.click();a.remove();
+  }
+  function pdf(){
+    var cols=[0,1,3,4,6,7,8,9,10,11,12,15];
+    $("#impresion").innerHTML="<h1>Transportes Varea · Libro de registro de transporte de animales</h1><div>Emitido el "+new Date().toLocaleString("es-ES")+" · Documento de demostración con datos inventados</div><table><thead><tr>"+cols.map(function(i){return"<th>"+CAB[i]+"</th>"}).join("")+"</tr></thead><tbody>"+filas().map(function(f){return"<tr>"+cols.map(function(i){return"<td>"+esc(f[i])+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table>";
+    window.print();
+  }
+  document.querySelectorAll(".tipo").forEach(function(b){b.onclick=function(){ponTipo(b.dataset.t)}});
+  document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){vista(b.dataset.vista)}});
+  ["#fl-t","#fl-v","#fl-c","#fl-f"].forEach(function(s){$(s).onchange=pinta});
+  $("#b-xls").onclick=excel;$("#b-pdf").onclick=pdf;
+  $("#b-reset").onclick=function(){if(confirm("¿Volver a los datos de ejemplo? Se borra lo que hayas apuntado.")){datos=ejemplo();guarda();pinta()}};
+  $("#f").onsubmit=function(e){
+    e.preventDefault();
+    var r={id:Date.now(),t:tipo,f:$("#f-fecha").value,v:$("#f-veh").value,c:+$("#f-con").value,obs:$("#f-obs").value.trim()};
+    if(tipo==="L"){r.cen=$("#f-cen").value.trim();r.cenr=$("#f-cenr").value.trim();r.tal=$("#f-tal").value.trim();r.prod=$("#f-prod").value.trim()}
+    else{r.rega=$("#f-rega").value.trim();r.tit=$("#f-tit").value.trim();r.dir=$("#f-dir").value.trim();r.esp=$("#f-esp").value;r.num=+$("#f-num").value;r.doc=$("#f-doc").value.trim();if(tipo==="C"){r.dur=$("#f-dur").value;r.dest=$("#f-dest").value.trim()}}
+    datos.push(r);guarda();
+    var con=$("#f-con").value,veh=$("#f-veh").value;$("#f").reset();$("#f-con").value=con;$("#f-veh").value=veh;$("#f-fecha").value=local(new Date());
+    toast("Guardado en el libro: "+NOM[tipo]);
+  };
+  carga();opciones();ponTipo("C");$("#f-fecha").value=local(new Date());
+})();
+</script>
+</body>
+</html>
